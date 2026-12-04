@@ -1,25 +1,35 @@
-import pandas as pd
+"""
+Analiza danych - OSOBA B.
+
+Zadanie: zaimplementowac ponizsze funkcje przy pomocy agenta AI.
+Nie zmieniaj nazw funkcji ani kolejnosci argumentow - main.py
+zaklada dokladnie taki interfejs.
+"""
 
 
-def srednie_hr(df: pd.DataFrame) -> float:
-    """Oblicza średnią wartość tętna z kolumny 'HR (bpm)', pomijając braki danych."""
-    if df.empty or "HR (bpm)" not in df.columns:
-        return float("nan")
-    
-    hr_series = pd.to_numeric(df["HR (bpm)"], errors="coerce").dropna()
-    if hr_series.empty:
-        return float("nan")
-        
-    return float(hr_series.mean())
+def srednie_hr(df):
+    """Zwraca srednia wartosc tetna z kolumny 'HR (bpm)'.
+
+    Args:
+        df (pandas.DataFrame): dane zwrocone przez wczytaj_dane().
+
+    Returns:
+        float: srednie tetno w bpm.
+    """
+    # TODO: zaimplementuj obliczenie sredniej
+    print("   [!] srednie_hr() zwraca 0 - do zaimplementowania")
+    return 0.0
 
 
-def maks_hr(df: pd.DataFrame) -> float:
-    """Zwraca maksymalną wartość tętna z kolumny 'HR (bpm)', pomijając braki danych."""
-    if df.empty or "HR (bpm)" not in df.columns:
-        return float("nan")
-    
-    hr_series = pd.to_numeric(df["HR (bpm)"], errors="coerce").dropna()
-    if hr_series.empty:
-        return float("nan")
-        
-    return float(hr_series.max())
+def maks_hr(df):
+    """Zwraca maksymalna wartosc tetna z kolumny 'HR (bpm)'.
+
+    Args:
+        df (pandas.DataFrame): dane zwrocone przez wczytaj_dane().
+
+    Returns:
+        float: maksymalne tetno w bpm.
+    """
+    # TODO: zaimplementuj znalezienie maksimum
+    print("   [!] maks_hr() zwraca 0 - do zaimplementowania")
+    return 0.0

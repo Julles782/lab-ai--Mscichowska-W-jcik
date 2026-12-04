@@ -1,42 +1,46 @@
-from pathlib import Path
-import matplotlib
+"""
+Wczytywanie danych i wizualizacja - OSOBA A.
+
+Zadanie: zaimplementowac ponizsze funkcje przy pomocy agenta AI.
+Nie zmieniaj nazw funkcji ani kolejnosci argumentow - main.py
+zaklada dokladnie taki interfejs.
+"""
+
 import pandas as pd
+import matplotlib
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
-
-def wczytaj_dane(sciezka: str | Path) -> pd.DataFrame:
-    """Wczytuje dane z pliku CSV bez usuwania wierszy z brakami danych."""
-    df = pd.read_csv(sciezka)
-
-    wymagane_kolumny = ["czas (s)", "HR (bpm)"]
-    brakujace = [kol for kol in wymagane_kolumny if kol not in df.columns]
-    if brakujace:
-        raise ValueError(f"Brak wymaganych kolumn w pliku CSV: {brakujace}")
-
-    return df
+matplotlib.use("Agg")  # zapis do pliku bez okna graficznego
+import matplotlib.pyplot as plt  # noqa: E402
 
 
-def rysuj_wykres(df: pd.DataFrame, plik_wyjsciowy: str | Path) -> str:
-    """Rysuje wykres tętna w czasie, zapisuje go jako PNG i zwraca ścieżkę do pliku."""
-    sciezka_wyj = Path(plik_wyjsciowy)
-    sciezka_wyj.parent.mkdir(parents=True, exist_ok=True)
+def wczytaj_dane(sciezka):
+    """Wczytuje dane z pliku CSV i zwraca ramke danych (pandas.DataFrame).
 
-    fig, ax = plt.subplots(figsize=(10, 5))
+    Plik ma dwie kolumny: 'czas (s)' oraz 'HR (bpm)'.
 
-    if not df.empty and "czas (s)" in df.columns and "HR (bpm)" in df.columns:
-        czas = pd.to_numeric(df["czas (s)"], errors="coerce")
-        hr = pd.to_numeric(df["HR (bpm)"], errors="coerce")
-        ax.plot(czas, hr, marker="o", linestyle="-", linewidth=1.5, label="HR (bpm)")
+    Args:
+        sciezka (str): sciezka do pliku CSV.
 
-    ax.set_title("Przebieg tętna w czasie")
-    ax.set_xlabel("czas (s)")
-    ax.set_ylabel("HR (bpm)")
-    ax.grid(True, linestyle="--", alpha=0.6)
+    Returns:
+        pandas.DataFrame: wczytane dane.
+    """
+    # TODO: zastap ponizsze faktycznym wczytaniem pliku CSV
+    print("   [!] wczytaj_dane() zwraca dane przykladowe - do zaimplementowania")
+    return pd.DataFrame({"czas (s)": [0, 1, 2], "HR (bpm)": [72, 74, 73]})
 
-    fig.tight_layout()
-    fig.savefig(sciezka_wyj, format="png", dpi=150)
-    plt.close(fig)
 
-    return str(sciezka_wyj)
+def rysuj_wykres(df, plik_wyjsciowy):
+    """Rysuje przebieg HR w czasie i zapisuje wykres do pliku PNG.
+
+    Wykres powinien miec opisane osie oraz tytul.
+
+    Args:
+        df (pandas.DataFrame): dane zwrocone przez wczytaj_dane().
+        plik_wyjsciowy (str): nazwa pliku PNG do zapisania.
+
+    Returns:
+        str: sciezka zapisanego pliku (ta sama, co plik_wyjsciowy).
+    """
+    # TODO: zaimplementuj rysowanie i zapis wykresu
+    print("   [!] rysuj_wykres() nic jeszcze nie rysuje - do zaimplementowania")
+    return plik_wyjsciowy
