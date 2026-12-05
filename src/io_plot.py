@@ -2,21 +2,31 @@ from pathlib import Path
 import pandas as pd
 import matplotlib
 
-# Ustawienie backendu niewymagającego środowiska graficznego (ważne przy testach w pytest/CI)
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
 def wczytaj_dane(sciezka: str | Path) -> pd.DataFrame:
-    """Wczytuje dane z pliku CSV bez usuwania wierszy z brakami danych."""
+    """Wczytuje dane z pliku CSV i usuwa braki danych, duplikaty czasu oraz wartości spoza zakresu 30-220 bpm."""
     df = pd.read_csv(sciezka)
-    
+
     wymagane_kolumny = ["czas (s)", "HR (bpm)"]
     brakujace = [kol for kol in wymagane_kolumny if kol not in df.columns]
     if brakujace:
         raise ValueError(f"Brak wymaganych kolumn w pliku CSV: {brakujace}")
-        
-    return df
+
+    df = df.copy()
+    df["czas (s)"] = pd.to_numeric(df["czas (s)"], errors="coerce")
+    df["HR (bpm)"] = pd.to_numeric(df["HR (bpm)"], errors="coerce")
+
+    # 1. Usunięcie braków w czasie i HR
+    df = df.dropna(subset=["czas (s)", "HR (bpm)"])
+    # 2. Usunięcie powtórzeń czasu (zostawiamy pierwszy pomiar)
+    df = df.drop_duplicates(subset=["czas (s)"], keep="first")
+    # 3. Filtrowanie zakresu kontrolnego 30-220 bpm
+    df = df[(df["HR (bpm)"] >= 30) & (df["HR (bpm)"] <= 220)]
+
+    return df.reset_index(drop=True)
 
 
 def rysuj_wykres(df: pd.DataFrame, plik_wyjsciowy: str | Path) -> str:
